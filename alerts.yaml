@@ -1,0 +1,16 @@
+- bot: consulta_inss
+  rule: success_rate_below
+  window_minutes: 60
+  threshold: 0.85
+  channel: slack
+
+- bot: any
+  rule: consecutive_failures
+  threshold: 3
+  channel: slack
+
+- bot: any
+  rule: p95_duration_above_seconds
+  window_minutes: 60
+  threshold: 120
+  channel: slack
